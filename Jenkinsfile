@@ -2,19 +2,19 @@ pipeline {
     agent any
 
     stages {
-        stage('Build') {
+        stage('Clone Repository') {
             steps {
-                echo 'Building..'
+                git 'https://github.com/Sinchanaar07/docker_demo.git'
             }
         }
-        stage('Test') {
+        stage('Build Docker Image') {
             steps {
-                echo 'Testing..'
+                bat 'docker build -t web-image-app .'
             }
         }
-        stage('Deploy') {
+        stage('Run Docker Container') {
             steps {
-                echo 'Deploying....'
+                bat 'docker run -d -p 8090:80 web-image-app'
             }
         }
     }
